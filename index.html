@@ -280,7 +280,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:90}
 <header class="top">
  <div class="brand"><svg viewBox="0 0 48 52" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7bff"/><stop offset="1" stop-color="#3b4a8c"/></linearGradient></defs><path d="M24 2l20 7v15c0 13-9 22-20 26C13 46 4 37 4 24V9z" fill="url(#sg)"/><path d="M14 26l7 7 13-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI Governance<br>at the Centre</span></div>
  <div class="track" id="track" aria-label="Progress"></div>
- <div class="hud"><div class="chip" id="c-i"><small>Idea</small><strong id="h-i">0/8</strong></div><div class="chip" id="c-s"><small>Score</small><strong id="h-s">0</strong></div><div class="chip fire" id="c-k"><small>Streak</small><strong id="h-k">0</strong></div></div>
+ <div class="hud"><div class="chip" id="c-i"><small>Idea</small><strong id="h-i">0/4</strong></div><div class="chip" id="c-s"><small>Score</small><strong id="h-s">0</strong></div><div class="chip fire" id="c-k"><small>Streak</small><strong id="h-k">0</strong></div></div>
 </header>
 <main class="stage">
  <section class="center" id="center"></section>
@@ -347,26 +347,21 @@ const L=[
  {n:'Very high',tag:'Emergency meeting!',c:'var(--vh)',hex:'#d8246f',what:'Risks to rights, fairness, privacy, safety or trust that are unacceptable or very hard to reduce: surveillance, profiling without a proper basis, or automated decisions nobody really reviews.',act:'Executive review is a must. The idea may be stopped, put on hold or redesigned.',badge:'Executive review'}
 ];
 const IDEAS=[
- {w:'rosa',t:'Our new staff wellbeing newsletter needs a name. Can I ask AI for a few catchy ideas?',lv:0,why:'No personal data, tiny impact, and Rosa picks the name. That\'s as smooth as it gets.',act:'Go for it. Rosa picks the name she likes and quickly checks it doesn\'t clash with another newsletter or say something she didn\'t mean.'},
- {w:'kofi',t:'600 fellowship applications landed overnight! Let\'s have AI score them all and we only read the top 60.',lv:2,why:'The AI score decides who moves forward, and it runs on applicants\' personal data. That\'s a decision about real people.',act:'Don\'t switch on the scoring yet. Kofi documents how the AI would rank applicants, runs an AI impact assessment and escalates it to the CIO and the governance functions. Until then, people read the applications.'},
- {w:'amira',t:'I\'ll use our enterprise AI account to turn a trainer\'s slides into draft quiz questions for an online course. I\'ll review every question.',lv:1,why:'AI helps create learning content and a person checks it. The enterprise account is the right tool, but the review is still on Amira.',act:'Go ahead, no sign-off needed. Amira checks each question against the slides for accuracy and bias, and tells the trainer the draft was AI-assisted.',
-  ps:{t:'Oh, and I\'ll paste in last year\'s quiz results, names included, so the AI can write personal feedback for each learner.',lv:2,why:'Personal data just joined the party, and the feedback is about specific learners. The level goes up.',act:'Stop before pasting anything. Using learners\' names and results needs a documented review, escalated to the CIO and the governance functions. Or remove the names first, and Amira is back to medium.'}},
- {w:'tom',t:'I\'m trying an AI coding assistant on my own to prototype a little events calendar. Dummy data only, nothing goes live.',lv:0,why:'Solo experimenting with no real data and no impact on anyone. Coding and prototyping are fine uses of AI.',act:'Keep tinkering. Tomas sticks to dummy data, follows the AI Guidelines and security rules, and checks the code before anyone else uses it.',
-  q:{q:'Tomas: "Do I need to register this experiment somewhere?"',o:[{t:'No. Not as long as it follows the AI Guidelines and the Centre\'s security and data protection rules.',ok:1,w:'Low-risk solo experimenting doesn\'t need formal registration.'},{t:'Yes. Every AI experiment must be registered first.',w:'That would bury everyone in paperwork. Low-risk solo experiments don\'t need formal registration.'},{t:'Only once a senior manager approves it.',w:'Low and medium uses don\'t need case-by-case senior approval.'}]}},
- {w:'daniel',t:'The figures are all public anyway, so AI can crunch our participation numbers for the annual report to the Board. No need to double-check, right?',lv:2,why:'Public data or not, the numbers feed official reporting. If they\'re wrong, it\'s a big deal.',act:'No unchecked AI numbers go to the Board. Daniel documents how the figures are produced and verified, and escalates it to the CIO and the governance functions.',
-  ps:{t:'Fine, fine. New plan: AI just brainstorms chart styles, and I build the charts myself from the verified figures.',lv:0,why:'Now AI is only brainstorming. No data goes in, and Daniel stays in control. Back to smooth sailing.',act:'Go ahead. Daniel picks the chart style he likes and builds the charts himself from the verified figures.'}},
- {w:'rosa',t:'A vendor is offering free "productivity AI" that watches what everyone does on their laptops all day. Shall we switch it on?',lv:3,why:'Watching staff all day is surveillance. The risk to privacy and trust is hard to reduce.',act:'Don\'t switch it on. A tool like this goes to executive review, where it will most likely be stopped or completely redesigned.'},
- {w:'amira',t:'We got 400 end-of-course survey comments, with names and emails removed. I\'ll ask AI to group them into themes for the course team, then check the themes against the actual comments.',lv:1,why:'Non-sensitive analysis that helps improve a course, and a person checks it before anyone uses it.',act:'Go ahead on her own responsibility. Amira spot-checks the themes against the real comments, looks for voices the summary skipped, and tells the course team AI helped.'},
- {w:'kofi',t:'Big news! The new platform can let AI decide who passes the course and email the certificates automatically. No humans needed!',lv:3,why:'An automated decision about people with no meaningful human review. Hit the big red button.',act:'Put the plan on hold. It goes to executive review and has to be redesigned so that a person, not the AI, decides who passes.'}
+ {w:'kofi',t:'600 fellowship applications landed overnight! Let\'s have AI score them all and we only read the top 60.',lv:2,why:'The AI score decides who moves forward, and it runs on applicants\' personal data. That\'s a decision about real people.',act:'Don\'t switch on the scoring yet. Kofi documents how the AI would rank applicants, runs an AI impact assessment and escalates it to the CIO and the governance functions. Until then, people read the applications.',
+  hint:{low:'The AI score decides which applicants move forward. That is a decision about real people, made with their personal data. Try a higher level.',high:'This is serious, but it is not surveillance and it can be reviewed before anything is switched on. Try a lower level.'}},
+ {w:'tom',t:'We have a public webinar on green jobs next month. Can AI suggest a few catchy titles? I\'ll pick the one I like.',lv:0,why:'The topic is public, no personal or internal data goes in, and Tomas chooses the title himself. Little impact, so low risk.',act:'Go ahead, in line with the AI Guidelines. Tomas picks a title and checks it is accurate and fits the Centre\'s tone before it is published.',
+  hint:{high:'The topic is public, no personal or internal data goes in, and Tomas picks the title himself. Try a lower level.'}},
+ {w:'rosa',t:'A vendor is offering free "productivity AI" that watches what everyone does on their laptops all day. Shall we switch it on?',lv:3,why:'Watching staff all day is surveillance. The risk to privacy and trust is hard to reduce.',act:'Don\'t switch it on. A tool like this goes to executive review, where it will most likely be stopped or completely redesigned.',
+  hint:{low:'A tool that watches what everyone does all day is surveillance of staff. The risk to privacy and trust is hard to reduce. Try a higher level.'}}
 ];
 const NAMES={rosa:'Rosa',kofi:'Kofi',amira:'Amira',tom:'Tomas',daniel:'Daniel'};
 
 
 /* ================= STATE ================= */
-const S={score:0,streak:0,best:0,first:0,asked:0,sound:true,idx:-1,marks:Array(8).fill('')};
+const S={score:0,streak:0,best:0,first:0,asked:0,sound:true,idx:-1,marks:Array(IDEAS.length).fill('')};
 function hud(){
  $('#track').innerHTML=S.marks.map((m,i)=>`<i class="${m} ${i===S.idx?'now':''}" title="Idea ${i+1}"></i>`).join('');
- $('#h-i').textContent=`${Math.min(Math.max(S.idx+1,0),8)}/8`;$('#h-s').textContent=S.score;$('#h-k').textContent=S.streak?'×'+S.streak:'0';
+ $('#h-i').textContent=`${Math.min(Math.max(S.idx+1,0),IDEAS.length)}/${IDEAS.length}`;$('#h-s').textContent=S.score;$('#h-k').textContent=S.streak?'×'+S.streak:'0';
 }
 function fl(sel,n,c){const e=$(sel);const f=H(`<span class="fl" style="color:${c||'var(--ok)'}">${n}</span>`);e.append(f);setTimeout(()=>f.remove(),1200)}
 function pts(n){if(!n)return;S.score+=n;hud();fl('#c-s','+'+n)}
@@ -483,10 +478,10 @@ function lcd(t,c){const e=$('.lcd',M);e.textContent=t;e.setAttribute('fill',c||'
 function clearFx(){if(!M)return;M.classList.remove('z-low','z-med','z-high','z-vh','thinking');$$('.stop').forEach(s=>s.remove());face('norm')}
 async function react(l){
  clearFx();void M.getBoundingClientRect();
- if(l===0){M.classList.add('z-low');face('happy');lcd('ALL CLEAR!',L[0].hex);SND.low();sparkles()}
- if(l===1){M.classList.add('z-med');face('focus');lcd('CHECK YOURSELF!',L[1].hex);SND.med()}
- if(l===2){M.classList.add('z-high');face('shock');lcd('HOLD EVERYTHING!',L[2].hex);papers();SND.high()}
- if(l===3){M.classList.add('z-vh');face('panic');lcd('EMERGENCY!!!','#ff5c8d');SND.vh();re($('.stage'),'quake');document.body.append(H('<div class="redflash"></div>'));setTimeout(()=>$$('.redflash').forEach(x=>x.remove()),1800);
+ if(l===0){M.classList.add('z-low');face('happy');lcd('LOW RISK',L[0].hex);SND.low();sparkles()}
+ if(l===1){M.classList.add('z-med');face('focus');lcd('MEDIUM RISK',L[1].hex);SND.med()}
+ if(l===2){M.classList.add('z-high');face('shock');lcd('HIGH RISK',L[2].hex);papers();SND.high()}
+ if(l===3){M.classList.add('z-vh');face('panic');lcd('VERY HIGH RISK','#ff5c8d');SND.vh();re($('.stage'),'quake');document.body.append(H('<div class="redflash"></div>'));setTimeout(()=>$$('.redflash').forEach(x=>x.remove()),1800);
   $('.machwrap').append(H(`<svg class="stop" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 2h40l28 28v40L70 98H30L2 70V30z" fill="#d8246f" stroke="#fff" stroke-width="5"/><text x="50" y="60" text-anchor="middle" fill="#fff" font-weight="900" font-size="26">STOP</text></svg>`));await sleep(1300)}
 }
 function sparkles(){const w=$('.machwrap');for(let k=0;k<8;k++){const s=H(`<svg class="sparkle" viewBox="0 0 24 24" style="left:${8+Math.random()*55}%;top:${5+Math.random()*55}%;animation-delay:${k*.08}s"><path d="${P.spark.match(/d="([^"]+)"/)[1]}" fill="currentColor"/></svg>`);w.append(s);setTimeout(()=>s.remove(),1600)}}
@@ -503,15 +498,15 @@ function steps(n,labels=STEPS){const o=$('#steps4');if(!o)return;o.innerHTML=lab
 function memo(w,t,label){const c=w?av(C[w]):`<svg class="av" viewBox="0 0 24 24" style="padding:12px;color:var(--violet)"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P.report}</g></svg>`;
  return `<div class="memo ${w?'':'slip'}" id="memo">${label?`<span class="mlabel">${label}</span>`:''}${c}<div><div class="who">${w?C[w].n:'Printed instruction'}</div><q>${t}</q></div></div>`}
 function stageMachine(top){center(`<ol class="steps4" id="steps4" aria-label="What to do"></ol>${top||''}<div class="machwrap"><div class="shadow"></div>${machine('m')}</div>`);mount($('#center svg.mach'))}
-function lvButtons(){return `<div class="lvls">${L.map((l,i)=>`<button class="lvb" data-l="${i}" style="--c:${l.c}">${l.n}<small>${l.tag}</small></button>`).join('')}</div>`}
+function lvButtons(){return `<div class="lvls">${L.map((l,i)=>`<button class="lvb" data-l="${i}" style="--c:${l.c}">${l.n}</button>`).join('')}</div>`}
 function syncButtons(){$$('#side .lvb').forEach(b=>b.classList.toggle('on',+b.dataset.l===LEV))}
 
-function leverRound({head,q,correct,bonus,hint}){return new Promise(res=>{
+function leverRound({head,q,correct,bonus,hint,why}){return new Promise(res=>{
  let tries=0;M.setLevel(null,true);LOCK=false;clearFx();lcd('READY');if(hint)M.classList.add('hinting');steps(2);
  side(`<div class="panel"><h3>${head}</h3><p class="q">${q}</p>${lvButtons()}${bonus?'<div class="timer"><i style="animation-duration:12s"></i></div>':''}<div id="fb" aria-live="polite"></div><button class="go" id="test" disabled>TEST IT! ${CH}</button><p class="tries" id="tr">You can change your choice until you press TEST. 2 tries.</p></div>`);
  const t0=Date.now();
  $$('#side .lvb').forEach(b=>b.onclick=()=>{if(!LOCK&&!b.disabled)M.setLevel(+b.dataset.l)});
- onLever=l=>{syncButtons();$('#test').disabled=l==null;$('.testbtn',M).classList.toggle('ready',l!=null);if(l!=null){steps(3);lcd(SHORT[l]+'?')}};
+ onLever=l=>{syncButtons();if(l!=null&&$('#fb .fbk.no'))$('#fb').innerHTML='';$('#test').disabled=l==null;$('.testbtn',M).classList.toggle('ready',l!=null);if(l!=null){steps(3);lcd(SHORT[l]+'?')}};
  const test=async()=>{if(LOCK||LEV==null)return;LOCK=true;const pick=LEV;$('#test').disabled=true;$('.testbtn',M).classList.remove('ready');re($('.testbtn',M),'press');SND.clunk();
   M.classList.add('thinking');face('think');lcd('TESTING...','#c6ccff');SND.whirr();
   for(const a of [-80,60,-40,30,NA[pick]]){$('.needle',M).style.transform=`rotate(${a}deg)`;await sleep(170)}
@@ -521,12 +516,12 @@ function leverRound({head,q,correct,bonus,hint}){return new Promise(res=>{
   await sleep(900);M.setLevel(null,true);face('norm');
   if(tries>=2){$('#test').remove();$('#tr').remove();$('#fb').innerHTML=fbk(false,`The machine sets it for you: ${L[correct].n}.`,'Out of tries');await sleep(700);M.setLevel(correct,true);syncButtons();await sleep(500);await react(correct);steps(4);res({tries,revealed:true,speed:0});return}
   lcd('TRY AGAIN','#ffd257');steps(2);
-  $('#fb').innerHTML=fbk(false,pick>correct?'The machine thinks that\'s too dramatic. Try a lower level.':'The machine thinks you\'re underselling it. Try a higher level.');$('#tr').textContent='1 try left.';LOCK=false};
+  $('#fb').innerHTML=fbk(false,(why&&why[pick>correct?'high':'low'])||(pick>correct?'That level is too high. Try a lower one.':'That level is too low. Try a higher one.'),L[pick].n+' is not right.');$('#tr').textContent='1 try left.';LOCK=false};
  M.onTest=test;$('#test').onclick=test;
 })}
 function award(r,base){const first=!r.revealed&&r.tries===1;if(first){S.streak++;S.best=Math.max(S.best,S.streak);S.first++;if(S.streak>1)fl('#c-k','×'+S.streak,'#ff6b2c')}else S.streak=0;S.asked++;
  pts((r.revealed?0:first?base:Math.round(base/2))+(first&&S.streak>2?5:0)+(r.speed||0));hud();if(first&&typeof confetti==='function')confetti()}
-function ticket(l,why,act){return `<div><div class="pslot"></div><div class="ticket" style="--c:${L[l].c}"><div class="lvtag"><i></i>${L[l].n} risk</div><h4>${L[l].tag}</h4><div class="sec"><b>Why</b>${why}</div><div class="sec"><b>What you need to do</b>${act||L[l].act}</div><span class="badge">${L[l].badge}</span></div></div>`}
+function ticket(l,why,act){return `<div><div class="pslot"></div><div class="ticket" style="--c:${L[l].c}"><div class="lvtag"><i></i>Risk level</div><h4>${L[l].n} risk</h4><div class="sec"><b>Why</b>${why}</div><div class="sec"><b>What you need to do</b>${act||L[l].act}</div><span class="badge">${L[l].badge}</span></div></div>`}
 function next(label='Next idea'){return new Promise(r=>{const b=H(`<button class="go">${label} ${CH}</button>`);$('#side .panel').append(b);b.focus({preventScroll:true});b.onclick=()=>{b.remove();r()}})}
 function ask(q,opts){return new Promise(res=>{let pick=null,tries=0;
  side(`<div class="panel"><h3>Quick question</h3><p class="q">${q}</p><div style="display:grid;gap:8px">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="dot"></span><span>${o.t}</span></button>`).join('')}</div><div id="fb" aria-live="polite"></div><button class="go" id="sub" disabled>Submit ${CH}</button><p class="tries" id="tr">Choose an answer, then press Submit. 2 tries.</p></div>`);
@@ -545,24 +540,24 @@ function cover(){return new Promise(r=>{
   <div class="brandw"><svg viewBox="0 0 48 52" aria-hidden="true" style="width:38px;height:44px"><path d="M24 2l20 7v15c0 13-9 22-20 26C13 46 4 37 4 24V9z" fill="#ffd257"/><path d="M14 26l7 7 13-15" fill="none" stroke="#2b2f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI Governance<br>at the Centre</span></div>
   <h1>How risky is this <span>AI idea?</span></h1><p class="lead">Let's put it to the test.</p>
   <p>Your colleagues have AI ideas. Lots of them. Feed each one into the Risk-O-Meter, pull the lever, hit TEST, and find out how much review it really needs.</p>
-  <div class="meta"><span>${ic('spark')}8 AI ideas</span><span>${ic('lever')}Pull, test, learn</span><span>${ic('target')}2 tries per idea</span></div>
+  <div class="meta"><span>${ic('spark')}3 AI ideas</span><span>${ic('lever')}Pull, test, learn</span><span>${ic('target')}2 tries per idea</span></div>
   <button class="go" id="play1">Start ${CH}</button>
   <p class="snd">${ic('snd')} Turn your sound on: the machine is noisy.</p></div>
   <div class="art">${machine('cv')}</div></div></div>`;
  const cm=$('#scr svg.mach');let k=0;
- const iv=setInterval(()=>{const l=k++%4;$('.arm',cm).style.transform=`rotate(${GA[l+1]}deg)`;$('.needle',cm).style.transform=`rotate(${NA[l]}deg)`;cm.classList.remove('pv0','pv1','pv2','pv3');cm.classList.add('pv'+l);$('.lcd',cm).textContent=['ALL CLEAR!','CHECK YOURSELF!','HOLD EVERYTHING!','EMERGENCY!!!'][l];$('.lcd',cm).setAttribute('fill',L[l].hex)},1200);
+ const iv=setInterval(()=>{const l=k++%4;$('.arm',cm).style.transform=`rotate(${GA[l+1]}deg)`;$('.needle',cm).style.transform=`rotate(${NA[l]}deg)`;cm.classList.remove('pv0','pv1','pv2','pv3');cm.classList.add('pv'+l);$('.lcd',cm).textContent=['LOW RISK','MEDIUM RISK','HIGH RISK','VERY HIGH RISK'][l];$('.lcd',cm).setAttribute('fill',L[l].hex)},1200);
  $('#play1').focus();$('#play1').onclick=()=>{clearInterval(iv);audio();SND.ding();r()};
 })}
 function howScreen(){return new Promise(r=>{
  const pic1=`<svg class="pic" viewBox="0 0 200 110"><rect x="30" y="14" width="140" height="82" rx="12" fill="#fffdf6"/><rect x="80" y="6" width="40" height="14" rx="3" fill="#ffb627" opacity=".8"/><circle cx="56" cy="44" r="14" fill="#c9c1ff"/><rect x="78" y="36" width="76" height="8" rx="4" fill="#7b5cf0"/><rect x="78" y="52" width="60" height="8" rx="4" fill="#c9cff5"/><rect x="46" y="70" width="108" height="8" rx="4" fill="#c9cff5"/></svg>`;
  const pic2=`<svg class="pic" viewBox="0 0 200 110"><path d="M100 100A80 80 0 0 1 20 100" fill="none"/><path d="M40 96a60 60 0 01120 0" fill="none" stroke="#2b3290" stroke-width="26"/>${[0,1,2,3].map(i=>{const a=-60+i*40,[x,y]=pol(100,96,60,a);return`<circle cx="${x}" cy="${y}" r="7" fill="${L[i].hex}"/>`}).join('')}<rect x="94" y="30" width="12" height="66" rx="6" fill="#e9ecff" transform="rotate(20 100 96)"/><circle cx="${pol(100,96,66,20)[0]}" cy="${pol(100,96,66,20)[1]}" r="16" fill="#ffbf2e" stroke="#b86a00" stroke-width="3"/><circle cx="100" cy="96" r="10" fill="#ffd257"/></svg>`;
  const pic3=`<svg class="pic" viewBox="0 0 200 110"><circle cx="62" cy="60" r="32" fill="#a35f00"/><circle cx="62" cy="54" r="30" fill="#ffbf2e"/><text x="62" y="60" text-anchor="middle" font-weight="900" font-size="15" fill="#4a2a00">TEST</text><rect x="110" y="18" width="70" height="84" rx="4" fill="#fff"/><rect x="110" y="18" width="70" height="10" fill="#ff6b57"/><rect x="118" y="40" width="54" height="6" rx="3" fill="#c9cff5"/><rect x="118" y="54" width="44" height="6" rx="3" fill="#c9cff5"/><rect x="118" y="68" width="50" height="6" rx="3" fill="#c9cff5"/></svg>`;
- $('#scr').innerHTML=`<div class="screen how"><div class="inner"><div><p class="kick">How to play</p><h1 style="font-size:clamp(34px,4.6vw,60px)">Three steps. Eight ideas.</h1>
+ $('#scr').innerHTML=`<div class="screen how"><div class="inner"><div><p class="kick">How to play</p><h1 style="font-size:clamp(34px,4.6vw,60px)">Three steps. Three ideas.</h1>
   <div class="hcards">
    <div class="hcard">${pic1}<div class="n">1</div><h3>Read the idea</h3><p>A colleague pins an AI idea on the board. Look for clues: whose data, who is affected, and does a person check the result?</p></div>
    <div class="hcard">${pic2}<div class="n">2</div><h3>Pull the lever</h3><p>Drag the amber knob to <b>Low, Medium, High or Very high</b>. Or tap a level in the panel. Change your mind as often as you like.</p></div>
    <div class="hcard">${pic3}<div class="n">3</div><h3>Press TEST</h3><p>The machine reacts. Then it prints a ticket that tells you <b>what has to happen next</b>. You get 2 tries per idea.</p></div>
-  </div><button class="go" id="play2">Meet the machine ${CH}</button></div></div></div>`;
+  </div><button class="go" id="play2">Start ${CH}</button></div></div></div>`;
  $('#play2').focus();$('#play2').onclick=()=>{$('#scr').innerHTML='';SND.ding();r()};
 })}
 
@@ -588,9 +583,9 @@ async function tour(){
 /* ---------- ideas ---------- */
 async function ideas(){
  for(const [i,d] of IDEAS.entries()){
-  S.idx=i;hud();tip(['Low and medium uses can go ahead on your own responsibility, without senior sign-off for each one.','Decisions about specific people raise the risk.','Personal data changes everything. Watch for it.','Solo experiments with no real data are low risk.','Feeding official reporting is a high-risk signal.','Surveillance and profiling are red flags.','A person checking the output matters.','Automated decisions with no human review are very high risk.'][i]);
+  S.idx=i;hud();tip(['Decisions about specific people raise the risk.','Everyday help with public content is usually low risk.','Surveillance and profiling are red flags.'][i]);
   stageMachine(memo(d.w,d.t,'Idea '+(i+1)));toTop();steps(1);SND.ding();
-  let r=await leverRound({head:`How risky is ${NAMES[d.w]}'s idea?`,q:'Read the idea, then pull the lever to a risk level (or tap one below) and press TEST.',correct:d.lv,hint:i===0});
+  let r=await leverRound({head:`How risky is ${NAMES[d.w]}'s idea?`,q:'Read the idea, then pull the lever to a risk level (or tap one below) and press TEST.',correct:d.lv,hint:i===0,why:d.hint});
   award(r,20);S.marks[i]=r.tries===1&&!r.revealed?'ok':'meh';hud();SND.print();
   side(`<div class="panel"><h3>${r.revealed?'The machine had to step in':r.tries===1?'Spot on!':'Got there!'}</h3>${ticket(d.lv,d.why,d.act)}</div>`);
   if(d.ps){await next('Continue');
@@ -605,12 +600,12 @@ async function ideas(){
 
 /* ---------- results ---------- */
 async function results(){
- S.idx=8;hud();clearFx();tip('The higher the risk, the more review it needs.');
+ S.idx=IDEAS.length;hud();clearFx();tip('The higher the risk, the more review it needs.');
  const acc=Math.round(S.first/Math.max(1,S.asked)*100);
  const rank=acc>=85?'Risk Whisperer':acc>=60?'Steady Hand on the Lever':'Lever Apprentice';
  center(`<div class="res"><div class="rhead"><div><p class="kick" style="color:#e4e1ff">Machine report</p><h2>${rank}</h2></div><div class="big"><span id="bs">0</span><small>points</small></div></div>
-  <div class="rgrid"><div class="rb"><h4>First-try hits</h4><div class="v">${acc}%</div></div><div class="rb"><h4>Best streak</h4><div class="v">×${S.best}</div></div><div class="rb"><h4>Ideas tested</h4><div class="v">8</div></div></div>
-  <div class="cheat"><h4>Your pocket Risk-O-Meter</h4>${L.map(l=>`<div class="row" style="--c:${l.c}"><b><i></i>${l.n}</b><span>${l.act}<small>${l.tag} · ${l.badge}</small></span></div>`).join('')}</div></div>`);
+  <div class="rgrid"><div class="rb"><h4>First-try hits</h4><div class="v">${acc}%</div></div><div class="rb"><h4>Best streak</h4><div class="v">×${S.best}</div></div><div class="rb"><h4>Ideas tested</h4><div class="v">${IDEAS.length}</div></div></div>
+  <div class="cheat"><h4>Your pocket Risk-O-Meter</h4>${L.map(l=>`<div class="row" style="--c:${l.c}"><b><i></i>${l.n}</b><span>${l.act}<small>${l.badge}</small></span></div>`).join('')}</div></div>`);
  let v=0;const iv=setInterval(()=>{v=Math.min(S.score,v+Math.ceil(S.score/40)||1);$('#bs').textContent=v;if(v>=S.score)clearInterval(iv)},30);
  if(typeof confetti==='function')confetti();SND.low();
  side(`<div class="panel"><h3>${S.score} points</h3><div class="say">${BOT}<span>${acc>=85?'You and me? Best friends now.':acc>=60?'I trust you with my lever.':'Have another go and show me who\'s boss!'}</span></div><p class="q">Low and medium: go ahead on your own responsibility. High: escalate. Very high: executive review.</p><button class="go" id="cp">Copy my results</button><button class="go ghost" id="again">Play again ${CH}</button></div>`);
@@ -620,9 +615,9 @@ async function results(){
 $('#help').onclick=()=>{if(!$('#scr').innerHTML)howScreen()};
 
 async function run(){
- Object.assign(S,{score:0,streak:0,best:0,first:0,asked:0,idx:-1,marks:Array(8).fill('')});hud();
+ Object.assign(S,{score:0,streak:0,best:0,first:0,asked:0,idx:-1,marks:Array(IDEAS.length).fill('')});hud();
  center('');side('');tip('Low- and medium-risk uses can go ahead on your own responsibility.');
- await cover();await howScreen();await tour();await ideas();await results();run();
+ await cover();await howScreen();await ideas();await results();run();
 }
 if(window.FIT_INNER){const post=()=>parent.postMessage({fitH:document.body.getBoundingClientRect().height},'*');new ResizeObserver(post).observe(document.body);post()}
 if(!window.FIT_OUTER){floaties();hud();run();}
